@@ -1184,8 +1184,8 @@
             <div class="flex items-center gap-2">
               <h1 class="text-[15px] sm:text-base font-bold tracking-tight text-main leading-tight truncate">ModulAjar Deep AI</h1>
               <span id="conn-pill" class="hidden sm:inline-flex items-center gap-1.5 text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-black/[0.05] text-sub">
-                <span id="conn-dot" class="w-1.5 h-1.5 rounded-full bg-[#007AFF]"></span>
-                <span id="conn-text">Preview Auto</span>
+                <span id="conn-dot" class="w-1.5 h-1.5 rounded-full bg-[#FF9500]"></span>
+                <span id="conn-text">Perlu API Key</span>
               </span>
             </div>
             <p class="text-[11px] text-sub hidden md:block truncate">SMK Ma&#39;arif Husnul Khatimah Polewali Mandar &bull; Pembelajaran Mendalam</p>
@@ -1719,35 +1719,44 @@
 
   <!-- ==================== MODAL: API KEY & MODEL + TUTORIAL ==================== -->
   <div id="modal-api" class="no-print hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="surface-card bg-white rounded-[24px] max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl border border-black/10 overflow-hidden animate-fade-rise">
-      <div class="px-5 py-4 border-b hairline-b flex items-center justify-between shrink-0">
-        <div>
-          <h3 class="text-[15px] font-bold text-main">API Key &amp; Model Gemini</h3>
-          <p class="text-[11px] text-sub">Pengaturan koneksi AI &amp; panduan cepat 2 menit</p>
+    <div class="surface-card bg-white rounded-[24px] max-w-lg w-full max-h-[92vh] flex flex-col shadow-2xl border border-black/10 overflow-hidden animate-fade-rise">
+      <div class="px-5 py-4 border-b hairline-b flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-white border border-black/[0.08] p-1 flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
+            <img id="api-modal-logo" alt="Logo SMK Ma'arif Husnul Khatimah" class="w-full h-full object-contain" />
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-[15px] font-bold text-main leading-tight">API Key &amp; Model Gemini</h3>
+              <span id="api-required-badge" class="hidden text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FF3B30]/12 text-[#C92A2A]">Wajib Diisi</span>
+            </div>
+            <p class="text-[11px] text-sub truncate">SMK Ma&#39;arif Husnul Khatimah Polewali Mandar</p>
+          </div>
         </div>
-        <button type="button" class="close-modal ios-press w-7 h-7 rounded-full bg-black/[0.06] text-sub flex items-center justify-center cursor-pointer" data-close="modal-api">×</button>
+        <button id="btn-close-api" type="button" class="close-modal ios-press w-7 h-7 rounded-full bg-black/[0.06] text-sub flex items-center justify-center cursor-pointer shrink-0" data-close="modal-api" title="Tutup">×</button>
       </div>
 
       <div class="flex-1 overflow-y-auto p-5 space-y-4 text-[12.5px]">
         <div id="api-env-note" class="p-3 rounded-2xl text-[12px] leading-relaxed"></div>
 
         <div>
-          <label class="block text-[11.5px] font-semibold text-sub mb-1.5">Gemini API Key Pribadi</label>
+          <label for="settings-key" class="block text-[11.5px] font-semibold text-sub mb-1.5">Gemini API Key Pribadi <span class="text-[#FF3B30]">*</span></label>
           <div class="flex gap-1.5">
             <div class="relative flex-1">
-              <input id="settings-key" type="password" placeholder="AIzaSy..." class="ios-input pr-9 font-mono text-[12px]" autocomplete="off" />
+              <input id="settings-key" type="password" placeholder="Tempel API Key di sini (diawali AIzaSy...)" class="ios-input pr-9 font-mono text-[12px]" autocomplete="off" />
               <button id="btn-toggle-eye" type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-sub cursor-pointer" title="Lihat/Sembunyikan">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
             </div>
             <button id="btn-clear-key" type="button" class="ios-press px-3 rounded-xl bg-[#FF3B30]/10 text-[#FF3B30] text-[12px] font-medium cursor-pointer">Hapus</button>
           </div>
-          <p class="text-[10.5px] text-sub mt-1">Disimpan lokal hanya di browser perangkat Anda.</p>
+          <p id="api-key-inline-err" class="hidden text-[11.5px] font-medium text-[#C92A2A] mt-1.5"></p>
+          <p class="text-[10.5px] text-sub mt-1">Aman &amp; privat: API Key hanya disimpan di browser perangkat Anda sendiri, tidak dikirim ke server lain.</p>
         </div>
 
         <div>
           <div class="flex items-center justify-between gap-2 mb-1.5">
-            <label class="block text-[11.5px] font-semibold text-sub">Pilih Model Gemini</label>
+            <label for="settings-model" class="block text-[11.5px] font-semibold text-sub">Pilih Model Gemini</label>
             <button id="btn-fetch-models" type="button" class="ios-press text-[11px] font-semibold text-[#007AFF] hover:underline cursor-pointer">↻ Cek Model Aktif</button>
           </div>
           <select id="settings-model" class="ios-input">
@@ -1767,26 +1776,26 @@
         <!-- Visual 4-Step Tutorial Card -->
         <div class="surface-soft rounded-2xl bg-[#F7F7FA] border border-black/[0.06] p-4 space-y-3">
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <h4 class="text-[12.5px] font-bold text-main">Cara Mendapatkan API Key Gemini Pribadi</h4>
-            <span class="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-[#EDF7F1] text-[#1E6B43]">Gratis • 2 Menit</span>
+            <h4 class="text-[12.5px] font-bold text-main">Panduan Mendapatkan API Key Gemini</h4>
+            <span class="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-[#EDF7F1] text-[#1E6B43]">Gratis • ± 2 Menit</span>
           </div>
-          <ol class="space-y-2 text-[11.5px] text-main leading-relaxed">
-            <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-[#007AFF] text-white text-[10.5px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span><span>Buka <strong>Google AI Studio</strong> lalu login memakai akun Google pribadi (<code>@gmail.com</code> biasa).</span></li>
-            <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-[#007AFF] text-white text-[10.5px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span><span>Klik <strong>"Create API Key"</strong> lalu pilih <strong>"Create API key in new project"</strong> agar layanan Gemini otomatis aktif.</span></li>
-            <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-[#007AFF] text-white text-[10.5px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span><span>Salin kunci yang muncul (diawali <code>AIzaSy...</code>) dengan tombol Copy.</span></li>
-            <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-[#007AFF] text-white text-[10.5px] font-bold flex items-center justify-center shrink-0 mt-0.5">4</span><span>Tempel di kolom atas, klik <strong>Simpan</strong>, lalu uji dengan tombol <strong>Tes Koneksi API</strong>.</span></li>
+          <ol class="space-y-2.5 text-[11.5px] text-main leading-relaxed">
+            <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-[#007AFF] text-white text-[10.5px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span><span>Klik tombol biru di bawah untuk membuka <strong>Google AI Studio</strong>, lalu login menggunakan akun Google pribadi (<code>@gmail.com</code>).</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-[#007AFF] text-white text-[10.5px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span><span>Klik tombol <strong>&ldquo;Create API key&rdquo;</strong> (<em>Buat kunci API</em>), lalu pilih <strong>&ldquo;Create API key in new project&rdquo;</strong> agar layanan Gemini otomatis aktif.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-[#007AFF] text-white text-[10.5px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span><span>Setelah kode muncul (biasanya diawali <code>AIzaSy...</code>), klik ikon <strong>Copy / Salin</strong> untuk menyalin seluruh kode tersebut.</span></li>
+            <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-[#007AFF] text-white text-[10.5px] font-bold flex items-center justify-center shrink-0 mt-0.5">4</span><span>Kembali ke halaman ini, <strong>tempel (Paste)</strong> kode ke kolom <strong>Gemini API Key Pribadi</strong> di atas, lalu klik <strong>Simpan &amp; Mulai Aplikasi</strong>. <em>(Anda juga bisa menekan <strong>Tes Koneksi API</strong> untuk memastikan kunci aktif.)</em></span></li>
           </ol>
-          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="ios-press w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#007AFF]/[0.12] text-[#007AFF] text-[12px] font-semibold">
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="ios-press w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#007AFF] hover:bg-[#0066D6] text-white text-[12px] font-semibold shadow-sm">
             Buka Google AI Studio (aistudio.google.com/apikey) ↗
           </a>
 
           <details class="surface-card rounded-xl bg-white border border-black/[0.06] px-3 py-2 text-[11.5px]">
-            <summary class="font-semibold text-main cursor-pointer select-none">Info Keamanan &amp; Solusi Error Umum</summary>
+            <summary class="font-semibold text-main cursor-pointer select-none">Tips Keamanan &amp; Solusi Jika Terjadi Error</summary>
             <ul class="mt-2 space-y-1.5 text-sub leading-relaxed list-disc pl-4">
-              <li><strong class="text-main">Keamanan:</strong> API Key disimpan secara lokal di browser Anda saja, tidak dikirim ke server pihak ketiga.</li>
-              <li><strong class="text-main">Preview vs Lokal (file://):</strong> Di jendela Preview chat ini, API Key tidak wajib. Jika file dibuka lokal di browser, isi API Key pribadi atau pakai <em>Mode Prompt</em>.</li>
-              <li><strong class="text-main">Solusi HTTP 403 (PERMISSION_DENIED):</strong> Gunakan akun <code>@gmail.com</code> pribadi, buat key di proyek baru, dan jangan batasi <em>HTTP Referrer</em> untuk file lokal.</li>
-              <li><strong class="text-main">Solusi HTTP 404 / 429:</strong> Pilih model <code>gemini-3.5-flash-lite</code> atau tunggu sebentar jika kuota per menit sedang penuh.</li>
+              <li><strong class="text-main">Satu kali input per perangkat:</strong> Setelah disimpan, Anda tidak perlu memasukkan API Key lagi saat membuka ulang di browser yang sama.</li>
+              <li><strong class="text-main">Jangan dibagikan:</strong> Simpan kunci Anda sendiri dan hindari mengirim API Key ke grup umum.</li>
+              <li><strong class="text-main">Error HTTP 403 (PERMISSION_DENIED):</strong> Gunakan akun <code>@gmail.com</code> pribadi (bukan akun organisasi yang dibatasi admin), buat key di <em>new project</em>, dan jangan batasi <em>HTTP Referrer</em>.</li>
+              <li><strong class="text-main">Error HTTP 404 / 429:</strong> Pilih model <code>gemini-3.5-flash-lite</code> atau tunggu 1 menit jika kuota permintaan per menit sedang penuh.</li>
             </ul>
           </details>
         </div>
@@ -1795,8 +1804,8 @@
       <div class="surface-soft px-5 py-3.5 bg-[#F7F7FA] border-t hairline-b flex items-center justify-between gap-2 shrink-0">
         <button id="btn-test-api" type="button" class="ios-press px-3.5 py-2 rounded-full bg-[#EDF7F1] text-[#1E6B43] text-[12px] font-semibold cursor-pointer">Tes Koneksi API</button>
         <div class="flex gap-2">
-          <button type="button" class="close-modal ios-press surface-card px-3.5 py-2 rounded-full bg-white border border-black/10 text-[12px] font-medium text-sub cursor-pointer" data-close="modal-api">Batal</button>
-          <button id="btn-save-api" type="button" class="ios-press px-4 py-2 rounded-full bg-[#007AFF] text-white text-[12px] font-semibold cursor-pointer">Simpan</button>
+          <button id="btn-cancel-api" type="button" class="close-modal ios-press surface-card px-3.5 py-2 rounded-full bg-white border border-black/10 text-[12px] font-medium text-sub cursor-pointer" data-close="modal-api">Batal</button>
+          <button id="btn-save-api" type="button" class="ios-press px-4 py-2 rounded-full bg-[#007AFF] hover:bg-[#0066D6] text-white text-[12px] font-semibold shadow-sm cursor-pointer">Simpan &amp; Mulai</button>
         </div>
       </div>
     </div>
@@ -2395,27 +2404,21 @@
       return saved || 'gemini-3.5-flash-lite';
     }
 
+    function hasActiveApiKey() {
+      return Boolean(getUserKey() || ENV_API_KEY);
+    }
+
     function updateConnStatus() {
       const dot = document.getElementById('conn-dot');
       const txt = document.getElementById('conn-text');
       const banner = document.getElementById('local-banner');
-      const hasKey = Boolean(getUserKey());
-      if (hasKey) {
+      if (banner) banner.classList.add('hidden');
+      if (hasActiveApiKey()) {
         if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-[#34C759]';
         if (txt) txt.textContent = 'API Key Aktif';
-        if (banner) banner.classList.add('hidden');
-      } else if (ENV_API_KEY) {
-        if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-[#007AFF]';
-        if (txt) txt.textContent = 'Preview Auto';
-        if (banner) banner.classList.add('hidden');
-      } else if (IS_FILE) {
-        if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-[#FF9500]';
-        if (txt) txt.textContent = 'Mode Lokal';
-        if (banner) banner.classList.remove('hidden');
       } else {
-        if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-[#FF9500]';
+        if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-[#FF3B30]';
         if (txt) txt.textContent = 'Perlu API Key';
-        if (banner) banner.classList.add('hidden');
       }
     }
 
@@ -3478,7 +3481,7 @@ Untuk setiap tautan, tulis dalam Bahasa Indonesia dengan format persis berikut:
 
     function renderLogoThumb() {
       state.logoDataUrl = FIXED_SCHOOL_LOGO;
-      ['fixed-school-logo-preview', 'navbar-school-logo', 'empty-school-logo'].forEach(id => {
+      ['fixed-school-logo-preview', 'navbar-school-logo', 'empty-school-logo', 'api-modal-logo'].forEach(id => {
         const el = document.getElementById(id);
         if (el && el.getAttribute('src') !== FIXED_SCHOOL_LOGO) {
           el.src = FIXED_SCHOOL_LOGO;
@@ -9563,25 +9566,66 @@ Kembalikan HANYA objek JSON valid dengan format:
       }
     }
 
-    // 18. API KEY, PROMPT MODE & MOBILE TABS
-    function openApiModal() {
+    // 18. API KEY (WAJIB), PROMPT MODE & MOBILE TABS
+    function showApiInlineError(msg) {
+      const errEl = document.getElementById('api-key-inline-err');
+      if (!errEl) return;
+      if (msg) {
+        errEl.textContent = msg;
+        errEl.classList.remove('hidden');
+      } else {
+        errEl.textContent = '';
+        errEl.classList.add('hidden');
+      }
+    }
+
+    function openApiModal(forceLocked = null) {
+      const modal = document.getElementById('modal-api');
+      const required = typeof forceLocked === 'boolean' ? forceLocked : !hasActiveApiKey();
       const userKey = getUserKey();
       const model = getModel();
-      document.getElementById('settings-key').value = userKey;
+      const keyInp = document.getElementById('settings-key');
+      if (keyInp) keyInp.value = userKey;
       const sel = document.getElementById('settings-model');
       const custom = document.getElementById('settings-model-custom');
       if (PRESET_MODELS.includes(model)) { sel.value = model; custom.classList.add('hidden'); }
       else { sel.value = 'custom'; custom.value = model; custom.classList.remove('hidden'); }
+
+      const closeBtn = document.getElementById('btn-close-api');
+      const cancelBtn = document.getElementById('btn-cancel-api');
+      const reqBadge = document.getElementById('api-required-badge');
+      const saveBtn = document.getElementById('btn-save-api');
+      const clearBtn = document.getElementById('btn-clear-key');
       const note = document.getElementById('api-env-note');
-      if (IS_FILE) {
-        note.className = 'p-3 rounded-2xl bg-[#FFF5E8] text-[#9A5B13] text-[12px] leading-relaxed';
-        note.innerHTML = '<strong>Browser Lokal (file://):</strong> Masukkan API Key Gemini pribadi Anda agar fitur AI berjalan penuh, atau gunakan <strong>Mode Prompt</strong>.';
+
+      if (required) {
+        modal.dataset.locked = 'true';
+        modal.classList.remove('z-50', 'bg-black/40', 'backdrop-blur-sm');
+        modal.classList.add('z-[600]', 'bg-black/55', 'backdrop-blur-md');
+        if (closeBtn) closeBtn.classList.add('hidden');
+        if (cancelBtn) cancelBtn.classList.add('hidden');
+        if (reqBadge) reqBadge.classList.remove('hidden');
+        if (clearBtn) clearBtn.classList.toggle('hidden', !userKey);
+        if (saveBtn) saveBtn.textContent = 'Simpan & Mulai Aplikasi';
+        note.className = 'p-3.5 rounded-2xl bg-[#FFF5E8] border border-[#FF9500]/25 text-[#9A5B13] text-[12px] leading-relaxed';
+        note.innerHTML = '<strong>API Key Wajib Diisi Terlebih Dahulu:</strong> Untuk mulai menggunakan aplikasi Modul Ajar SMK Ma&#39;arif Husnul Khatimah, silakan masukkan <strong>Gemini API Key</strong> pribadi Anda (gratis, cukup 1× di browser ini). Ikuti 4 langkah mudah di bawah.';
       } else {
-        note.className = 'p-3 rounded-2xl bg-[#EBF4FF] text-[#1D5EA8] text-[12px] leading-relaxed';
-        note.innerHTML = '<strong>Lingkungan Preview:</strong> Anda bisa langsung memakai aplikasi tanpa API Key. Isi API Key pribadi bila ingin memakai kuota Anda sendiri.';
+        modal.dataset.locked = 'false';
+        modal.classList.remove('z-[600]', 'bg-black/55', 'backdrop-blur-md');
+        modal.classList.add('z-50', 'bg-black/40', 'backdrop-blur-sm');
+        if (closeBtn) closeBtn.classList.remove('hidden');
+        if (cancelBtn) cancelBtn.classList.remove('hidden');
+        if (reqBadge) reqBadge.classList.add('hidden');
+        if (clearBtn) clearBtn.classList.remove('hidden');
+        if (saveBtn) saveBtn.textContent = 'Simpan Pengaturan';
+        note.className = 'p-3.5 rounded-2xl bg-[#EDF7F1] border border-[#34C759]/25 text-[#1E6B43] text-[12px] leading-relaxed';
+        note.innerHTML = '<strong>API Key Aktif:</strong> Kunci tersimpan lokal di browser Anda. Anda dapat mengganti model Gemini atau memperbarui kunci kapan saja di sini.';
       }
+
+      showApiInlineError('');
       document.getElementById('test-result').classList.add('hidden');
-      document.getElementById('modal-api').classList.remove('hidden');
+      modal.classList.remove('hidden');
+      if (required && keyInp) setTimeout(() => keyInp.focus(), 60);
     }
 
     function getSelectedModalModel() {
@@ -9908,13 +9952,28 @@ Kembalikan HANYA objek JSON valid dengan format:
       document.getElementById('err-btn-close').addEventListener('click', hideErrorBox);
 
       document.querySelectorAll('.close-modal').forEach(btn => btn.addEventListener('click', () => {
-        document.getElementById(btn.dataset.close).classList.add('hidden');
+        const target = document.getElementById(btn.dataset.close);
+        if (!target) return;
+        if (target.id === 'modal-api' && target.dataset.locked === 'true' && !hasActiveApiKey()) {
+          showApiInlineError('Masukkan dan simpan Gemini API Key terlebih dahulu untuk membuka aplikasi.');
+          document.getElementById('settings-key')?.focus();
+          return;
+        }
+        target.classList.add('hidden');
       }));
 
-      // Click backdrop to close modals cleanly
+      // Click backdrop to close modals cleanly (except locked mandatory API Key gate)
       ['modal-api', 'modal-prompt', 'modal-history', 'modal-regen', 'modal-edit-add', 'modal-audit', 'modal-margin', 'modal-soal', 'modal-ref-link'].forEach(mid => {
         const el = document.getElementById(mid);
-        if (el) el.addEventListener('click', e => { if (e.target === el) el.classList.add('hidden'); });
+        if (el) el.addEventListener('click', e => {
+          if (e.target !== el) return;
+          if (mid === 'modal-api' && el.dataset.locked === 'true' && !hasActiveApiKey()) {
+            showApiInlineError('Masukkan dan simpan Gemini API Key terlebih dahulu untuk membuka aplikasi.');
+            document.getElementById('settings-key')?.focus();
+            return;
+          }
+          el.classList.add('hidden');
+        });
       });
 
       // API Settings Modal Controls
@@ -9925,21 +9984,42 @@ Kembalikan HANYA objek JSON valid dengan format:
         const inp = document.getElementById('settings-key');
         inp.type = inp.type === 'password' ? 'text' : 'password';
       });
+      document.getElementById('settings-key').addEventListener('input', () => showApiInlineError(''));
+      document.getElementById('settings-key').addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          document.getElementById('btn-save-api').click();
+        }
+      });
       document.getElementById('btn-clear-key').addEventListener('click', () => {
         safeStorage.del(STORAGE_KEYS.API_KEY);
         document.getElementById('settings-key').value = '';
         updateConnStatus();
-        toast('API Key dihapus');
+        openApiModal(true);
+        toast('API Key dihapus — masukkan API Key baru untuk melanjutkan', 'warn');
       });
       document.getElementById('btn-test-api').addEventListener('click', testApiConnection);
       document.getElementById('btn-save-api').addEventListener('click', () => {
         const key = document.getElementById('settings-key').value.trim();
         const model = getSelectedModalModel();
-        if (key) safeStorage.set(STORAGE_KEYS.API_KEY, key); else safeStorage.del(STORAGE_KEYS.API_KEY);
+        if (!key) {
+          showApiInlineError('API Key wajib diisi. Ikuti panduan 4 langkah di bawah untuk mendapatkannya dari Google AI Studio.');
+          document.getElementById('settings-key')?.focus();
+          return;
+        }
+        if (key.length < 20 || /\s/.test(key)) {
+          showApiInlineError('Format API Key tidak valid. Pastikan Anda menyalin seluruh kode (biasanya diawali AIzaSy...) tanpa spasi.');
+          document.getElementById('settings-key')?.focus();
+          return;
+        }
+        safeStorage.set(STORAGE_KEYS.API_KEY, key);
         safeStorage.set(STORAGE_KEYS.MODEL, model);
+        showApiInlineError('');
         updateConnStatus();
-        document.getElementById('modal-api').classList.add('hidden');
-        toast(`Pengaturan disimpan (${model})`, 'ok');
+        const modal = document.getElementById('modal-api');
+        modal.dataset.locked = 'false';
+        modal.classList.add('hidden');
+        toast(`API Key aktif & siap digunakan (${model})`, 'ok');
       });
 
       // Prompt Mode Controls
@@ -10050,11 +10130,19 @@ Kembalikan HANYA objek JSON valid dengan format:
         sendChatMessage(null, btn.dataset.editPrompt, true);
       }));
 
-      // Global Escape key closes chat drawer / modals
+      // Global Escape key closes chat drawer / modals (never bypasses mandatory API Key gate)
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
           if (document.getElementById('chatDrawer').classList.contains('is-open')) closeChatDrawer();
-          document.querySelectorAll('#modal-api, #modal-prompt, #modal-history, #modal-regen, #modal-edit-add, #modal-audit, #modal-margin, #modal-soal, #modal-ref-link').forEach(m => m.classList.add('hidden'));
+          document.querySelectorAll('#modal-prompt, #modal-history, #modal-regen, #modal-edit-add, #modal-audit, #modal-margin, #modal-soal, #modal-ref-link').forEach(m => m.classList.add('hidden'));
+          const apiModal = document.getElementById('modal-api');
+          if (apiModal && !apiModal.classList.contains('hidden')) {
+            if (apiModal.dataset.locked === 'true' && !hasActiveApiKey()) {
+              showApiInlineError('Masukkan dan simpan Gemini API Key terlebih dahulu untuk membuka aplikasi.');
+            } else {
+              apiModal.classList.add('hidden');
+            }
+          }
         }
       });
 
@@ -10075,6 +10163,11 @@ Kembalikan HANYA objek JSON valid dengan format:
 
       // Ensure Preview pane displays cleanly right away if history exists? Keep empty state crisp on fresh load.
       updateChatContextBadge();
+
+      // Enforce mandatory Gemini API Key on startup if none is saved yet
+      if (!hasActiveApiKey()) {
+        openApiModal(true);
+      }
     }
 
     document.addEventListener('DOMContentLoaded', init);
